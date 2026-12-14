@@ -1,3 +1,6 @@
+\ifdefined\XeTeXversion\else\ifdefined\directlua\else
+\pdfoutput=1
+\fi\fi
 \documentclass[11pt,letterpaper]{article}
 
 \usepackage[margin=0.95in]{geometry}
@@ -13,7 +16,7 @@
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage[round,authoryear]{natbib}
-\usepackage[colorlinks=true,linkcolor=teal!70!black,citecolor=blue!60!black,urlcolor=teal!70!black]{hyperref}
+\usepackage[colorlinks=true,linkcolor=teal!70!black,citecolor=blue!60!black,urlcolor=teal!70!black,pdftitle={Factorized Causal-Geometric JEPA},pdfauthor={Stewart Rose-Innes}]{hyperref}
 \emergencystretch=1.5em
 \renewcommand{\topfraction}{0.92}
 \renewcommand{\bottomfraction}{0.85}
@@ -273,7 +276,7 @@ Reproducing $9$ published baselines ($N=3$ seeds, $84$ tasks/regime; Table~\ref{
 \end{table}
 
 \subsection{Six-Seed Statistical Verification ($N=6$ Seeds, $168$ Tasks/Regime)}
-Tables~\ref{tab:maze}--\ref{tab:multiobj} and Figure~\ref{fig:sixseed} report exact $6$-seed \texttt{Mean $\pm$ Std} with two-sided paired and Welch $t$-tests against the top-4 published 2026 baselines (\texttt{sigreg}, \texttt{polarreg}, \texttt{slow\_svreg}, \texttt{ac\_mtm}). Figure~\ref{fig:maze_geo} visualizes the real 101-step \texttt{PointMaze-U} latent PCA unfolding ($\mathrm{geoS} = 0.9823$ vs.\ $0.3426$) and cross-barrier closed-loop trajectories.
+Tables~\ref{tab:maze}, \ref{tab:pusht}, and~\ref{tab:multiobj} and Figure~\ref{fig:sixseed} report exact $6$-seed \texttt{Mean $\pm$ Std} with two-sided paired and Welch $t$-tests against the top-4 published 2026 baselines (\texttt{sigreg}, \texttt{polarreg}, \texttt{slow\_svreg}, \texttt{ac\_mtm}). Figure~\ref{fig:maze_geo} visualizes the real 101-step \texttt{PointMaze-U} latent PCA unfolding ($\mathrm{geoS} = 0.9823$ vs.\ $0.3426$) and cross-barrier closed-loop trajectories.
 
 \begin{figure}[t]
   \centering
