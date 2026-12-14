@@ -2,6 +2,7 @@
 
 **Solving Distractor Capture, Rare-Contact Erasure, and Geodesic Planning Stalls in Latent World Models**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25182498.svg)](https://doi.org/10.5281/zenodo.25182498)
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-0D9488.svg)](paper/fcg_jepa_paper.pdf)
 [![LaTeX Source](https://img.shields.io/badge/arXiv-LaTeX%20Source-2563EB.svg)](paper/main.tex)
 [![License: MIT](https://img.shields.io/badge/License-MIT-E8A54B.svg)](LICENSE)
@@ -147,6 +148,7 @@ Autonomous AI research and coding agents assisted with literature synthesis, mat
   author={Rose-Innes, Stewart},
   year={2026},
   month={December},
+  doi={10.5281/zenodo.25182498},
   url={https://github.com/AgenticStew/fcg-jepa}
 }
 ```
