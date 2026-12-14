@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use FCG-JEPA, the Whitened Empirical-Wiener Causal Subspace Theorem, or this benchmark suite in your research, please cite this work."
+title: "Factorized Causal-Geometric JEPA: Solving Distractor Capture, Rare-Contact Erasure, and Geodesic Planning Stalls in Latent World Models"
+authors:
+  - family-names: "Rose-Innes"
+    given-names: "Stewart"
+    alias: "AgenticStew"
+    email: "stewroseinnes@gmail.com"
+date-released: "2026-12-14"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/AgenticStew/fcg-jepa"
+keywords:
+  - JEPA
+  - world models
+  - self-supervised learning
+  - representation collapse
+  - causal subspace identification
+  - model predictive control
+  - geodesic planning
