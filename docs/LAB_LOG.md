@@ -96,7 +96,7 @@ Evaluated 3 clean Cycle-3 architectures (`c3_tg_wcs`, `c3_factor_wcs`, `c3_facto
   - `PushT-Clean`: **`CEM = 78.6%` (`noaug: 82.1%`)** (vs `46.4%` best baseline, `40.5%` Slow SVReg), **`GD = 67.9%`** (`2.5×` best baseline `27.4%`), **`stGD = 9.7%`** (`5.5×` lower), `block_resting_r2 = 0.970`.
   - `PushT-Distractor`: **`CEM = 57.2%` (`noaug: 58.3%`)** (vs `30.9%` best baseline, `7.1%` SIGReg, `2.4%` Slow SVReg), **`GD = 39.3%`** (`2.1×` best baseline), **`block_resting_r2 = 0.964`** (vs `-0.167` best baseline), `dDyn = -0.018`, `dSt = -0.069`.
   - `MultiObject-Contact`: **`CEM = 46.4% ± 12.7%`** (new lab record vs `42.9%`), **`light_puck_r2 = 0.950`** (vs `0.481`), **`heavy_resting_r2 = 0.886` (`noaug: 0.911`!!)** (vs `-0.004` best baseline), `dDyn = -0.005`, `dSt = -0.134`.
-  - `PushT-OOD-Distractor`: `CEM = 21.4%` (beats C0 `15.5%` and C1 `17.9%`, `dSt = -0.080`, `nullD = 0.099`), trailing only C2 `c2_wcs_inv` (`28.6%`) due to late unaugmented windows allowing an `R - 1.09 B` crimson-orb shortcut (`dDyn = 0.751`) — fix already verified in pre-flight (`task-445` -> `42.9%` OOD CEM!).
+  - `PushT-OOD-Distractor`: `CEM = 21.4%` (beats C0 `15.5%` and C1 `17.9%`, `dSt = -0.080`, `nullD = 0.099`), trailing only C2 `c2_wcs_inv` (`28.6%`) due to late unaugmented windows allowing an `R - 1.09 B` crimson-orb shortcut (`dDyn = 0.751`), investigated further in Cycle 4 pre-flight validation.
   - **Factorization Proven Decisive:** Single-stage `c3_tg_wcs` collapsed to `CEM = 5.9%` (`PushT-Distractor`), `1.2%` (`PointMaze-U`), and `3.6%` (`MultiObject-Contact`).
 
 ---

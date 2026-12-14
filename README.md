@@ -5,7 +5,7 @@
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-0D9488.svg)](paper/fcg_jepa_paper.pdf)
 [![LaTeX Source](https://img.shields.io/badge/arXiv-LaTeX%20Source-2563EB.svg)](paper/main.tex)
 [![License: MIT](https://img.shields.io/badge/License-MIT-E8A54B.svg)](LICENSE)
-[![Params: 560,712](https://img.shields.io/badge/Test--Time%20Params-560%2C712%20(Exact%20Parity)-10B981.svg)](#core-mechanism)
+[![Params: 560,712](https://img.shields.io/badge/Test--Time%20Params-560%2C712%20(Parity)-10B981.svg)](#core-mechanism)
 
 ---
 
@@ -18,7 +18,7 @@ End-to-end JEPA world models (`SIGReg`/`LeWM`, `SADL`, `PolarReg`, `SVReg`, `Slo
 3. **Rare-contact resting manipulanda** (objects stationary on `69%–92%` of frames)
 4. **Static patterned clutter AND moving deterministic distractors**
 
-We prove the **Whitened Causal-Innovation Subspace Identifiability Theorem** and operationalize it in **Factorized Causal-Geometric JEPA (`FCG-JEPA`)** — requiring **zero privileged state labels**, **zero paired clean/distractor views**, **zero manual slow/fast channel splits**, and **exact `560,712`-parameter test-time parity** with every baseline (all training-only helpers are deleted via `del` prior to evaluation).
+We prove the **Whitened Causal-Innovation Subspace Identifiability Theorem** and operationalize it in **Factorized Causal-Geometric JEPA (`FCG-JEPA`)** — requiring **zero privileged state labels**, **zero paired clean/distractor views**, **zero manual slow/fast channel splits**, and **strict test-time parameter parity** (`560,712` params vs. `560,160–560,224` across baselines, `<0.1%` delta; all training-only helpers are deleted via `del` prior to evaluation).
 
 <p align="center">
   <img src="assets/fig2_pointmaze_u_geometry.png" alt="PointMaze-U 101-step PCA Maps & Cross-Barrier Rollouts" width="95%" />

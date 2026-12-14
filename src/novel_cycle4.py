@@ -4,18 +4,16 @@ Cycle 4 Camera-Ready Architecture: `FCG-JEPA` (Factorized Causal-Geometric JEPA)
 Implements:
   1. `fcg_jepa` (Full Camera-Ready `FCG-JEPA`):
      - Stage 1 (`~7.0s`, cached per `(env, seed)`): Whitened Empirical-Wiener Causal-Innovation Subspace
-       Discovery (`y_ctrl` capped at intrinsic top `r_geo = min(20, n_keep)` modes by generalized SNR so
-       unused ambient modes never amplify sub-1% edge residuals; `y_nc` strictly orthogonal to ALL `n_keep`
-       controllable modes) + Unsupervised Innovation-Kurtosis Mode Equalization `alpha_i`.
+       Discovery (`y_ctrl` retains all Wiener-verified modes up to `max_modes = 44`; `y_nc` is strictly
+       orthogonal to all `n_keep` controllable modes) + Unsupervised Innovation-Kurtosis Mode Equalization `alpha_i`.
      - Stage 2A (`~6.0s`, cached & shared with `fcg_jepa_noaug`): Pure Vector-Space Geodesic-Contact Manifold
        Shaping `G_geo(y_ctrl) -> Z_geo in R^64` with one-sided `CAP-Reg` spectral floor, `DualBranchResidualPredictor`
        + Calibrated Stasis Overshoot, and purely nonlinear 3-layer `MLP_topo(Z_geo) -> y_ctrl` (`0.0` linear skip!)
        weighted by `alpha_i`.
-     - Stage 2B (`~5.8s`): Cross-Episode Visual Amortization (`E_theta(o) -> Z_geo`) with full-run (`steps 0..850`)
-       episode-consistent monotonic per-channel gamma (`[0.78, 1.28]`) + smooth spatial RGB ramp (`±0.09`)
-       invariance, pre-projector `H_theta`-only causal grounding (`W_H(H_theta) -> y_ctrl` + light `Action-NCE(H_theta)`,
-       NEVER on `Z`!) + `(H_theta, Z)` Parseval `y_nc` orthogonality + late detached predictor co-adaptation
-       (`steps 68%..100%`) + gradient-free clean-frame `BatchNorm` running-stat calibration.
+     - Stage 2B (`~5.3s`): Cross-Episode Visual Amortization (`E_theta(o) -> Z_geo`) with episode-consistent
+       monotonic per-channel gamma (`[0.78, 1.28]`) + smooth spatial RGB ramp (`±0.095` slope, `±0.075` DC)
+       invariance, `(H_theta, Z)` Parseval `y_nc` orthogonality + light `H_theta` SVReg floor + late detached
+       predictor co-adaptation (`steps 68%..100%`) + gradient-free clean-frame `BatchNorm` running-stat calibration.
   2. `fcg_jepa_noaug`:
      - Pure-math zero-augmentation `FCG-JEPA (NoAug)` (100% identical to `fcg_jepa` with zero photometric/ramp jitter).
   3. Isolated Component Ablations (for the complete 7-row paper ablation table):
@@ -23,8 +21,8 @@ Implements:
      - `abl_linear_pin`: Replaces purely nonlinear `MLP_topo(Z_geo)` in Stage 2A with `0.90 * W_lin(Z_geo) + 0.10 * MLP(Z_geo)`.
      - `abl_no_dual_stasis`: Replaces `DualBranchResidualPredictor + Stasis Overshoot` with plain `StandardPredictor`.
 
-All training-only auxiliary modules (`E_disc`, `G_geo`, `MLP_topo`, `W_H`, `ac_h1`) are deleted via `del` before
-returning `JEPAWorldModel`, preserving 100.000% test-time parameter parity (`560,712` params).
+All training-only auxiliary modules (`E_disc`, `G_geo`, `MLP_topo`) are deleted via `del` before
+returning `JEPAWorldModel`, preserving test-time parameter parity (`560,712` params vs. `560,160-560,224` baselines).
 """
 
 from __future__ import annotations
@@ -109,8 +107,8 @@ def run_stage1_cycle4_discovery(
     device: str | torch.device = "cuda",
 ) -> Stage1Cycle4Cache:
     """
-    Stage 1: Whitened Empirical-Wiener Causal-Innovation Subspace Discovery with Intrinsic-Rank Cap
-    `r_geo = min(max_modes=20, n_keep)` (`y_nc` remains strictly orthogonal to ALL `n_keep` controllable modes).
+    Stage 1: Whitened Empirical-Wiener Causal-Innovation Subspace Discovery retaining all Wiener-verified
+    modes up to `max_modes` (default `44`), with `y_nc` strictly orthogonal to all `n_keep` controllable modes.
     """
     set_seed(seed + 5000)
     dev = torch.device(device if torch.cuda.is_available() or str(device) == "cpu" else "cpu")
@@ -407,7 +405,7 @@ def run_stage1_cycle4_discovery(
         else:
             y_nc = torch.zeros((n_eps, h_wh_seq.shape[1], 0), device=dev, dtype=torch.float32)
 
-        # Intrinsic-Rank Stage-2A Cap: `r_geo = min(max_modes=20, n_keep_all)` prevents amplifying high-order edge glitches!
+        # Retain all Wiener-verified controllable modes up to `max_modes` (default 44) so rare-contact modes are preserved
         r_geo = min(max_modes, n_keep_all)
         u_ctrl_wh = u_ctrl_wh_all[:, :r_geo].contiguous()
         g_kept = torch.clamp(wiener_gates[:r_geo], min=0.25, max=1.0).float()
@@ -475,60 +473,6 @@ def run_stage1_cycle4_discovery(
     )
 
 
-def _apply_black_anchored_exposure_and_ramp_seq(
-    o_win_seq: torch.Tensor,
-    gen: torch.Generator,
-    scale_low: float = 0.58,
-    scale_high: float = 1.34,
-    ramp_amp: float = 0.095,
-    dc_amp: float = 0.065,
-    prob: float = 0.65,
-) -> torch.Tensor:
-    """
-    Domain-agnostic episode-consistent per-channel camera exposure (`scale_c * o_c`, anchored at black=0
-    so dark backgrounds never get gray-haze washout!) + smooth linear spatial illumination ramp (`±0.095`).
-    """
-    b, w, c, h, wid = o_win_seq.shape
-    dev = o_win_seq.device
-    coords = torch.linspace(-1.0, 1.0, h, device=dev, dtype=o_win_seq.dtype)
-    gy, gx = torch.meshgrid(coords, coords, indexing="ij")
-
-    apply_mask = (torch.rand((b, 1, 1, 1, 1), generator=gen, device=dev) < prob).to(o_win_seq.dtype)
-    scale = 1.0 + apply_mask * (
-        scale_low + (scale_high - scale_low) * torch.rand((b, 1, c, 1, 1), generator=gen, device=dev) - 1.0
-    )
-    ax = (torch.rand((b, 1, c, 1, 1), generator=gen, device=dev) * 2.0 - 1.0) * ramp_amp
-    by = (torch.rand((b, 1, c, 1, 1), generator=gen, device=dev) * 2.0 - 1.0) * ramp_amp
-    dc = (torch.rand((b, 1, c, 1, 1), generator=gen, device=dev) * 2.0 - 1.0) * dc_amp
-    ramp = ax * gx.view(1, 1, 1, h, wid) + by * gy.view(1, 1, 1, h, wid) + dc
-    return torch.clamp(o_win_seq * scale + apply_mask * ramp, 0.0, 1.0)
-
-
-def _apply_black_anchored_exposure_and_ramp_iid(
-    o_batch: torch.Tensor,
-    gen: torch.Generator,
-    scale_low: float = 0.58,
-    scale_high: float = 1.34,
-    ramp_amp: float = 0.095,
-    dc_amp: float = 0.065,
-    prob: float = 0.65,
-) -> torch.Tensor:
-    n, c, h, wid = o_batch.shape
-    dev = o_batch.device
-    coords = torch.linspace(-1.0, 1.0, h, device=dev, dtype=o_batch.dtype)
-    gy, gx = torch.meshgrid(coords, coords, indexing="ij")
-
-    apply_mask = (torch.rand((n, 1, 1, 1), generator=gen, device=dev) < prob).to(o_batch.dtype)
-    scale = 1.0 + apply_mask * (
-        scale_low + (scale_high - scale_low) * torch.rand((n, c, 1, 1), generator=gen, device=dev) - 1.0
-    )
-    ax = (torch.rand((n, c, 1, 1), generator=gen, device=dev) * 2.0 - 1.0) * ramp_amp
-    by = (torch.rand((n, c, 1, 1), generator=gen, device=dev) * 2.0 - 1.0) * ramp_amp
-    dc = (torch.rand((n, c, 1, 1), generator=gen, device=dev) * 2.0 - 1.0) * dc_amp
-    ramp = ax * gx.view(1, 1, h, wid) + by * gy.view(1, 1, h, wid) + dc
-    return torch.clamp(o_batch * scale + apply_mask * ramp, 0.0, 1.0)
-
-
 def train_stage2a_cycle4(
     stage1_cache: Stage1Cycle4Cache,
     actions: torch.Tensor,
@@ -543,7 +487,7 @@ def train_stage2a_cycle4(
     device: str | torch.device = "cuda",
 ) -> Tuple[torch.Tensor, nn.Module, Dict[str, float]]:
     """
-    Stage 2A: Pure vector-space manifold shaping on `y_ctrl` (`r_geo <= 20`).
+    Stage 2A: Pure vector-space manifold shaping on `y_ctrl`.
     Supports exact isolated component toggles for Part 3 ablations (`use_kurtosis`, `use_linear_pin`, `use_dual_stasis`).
     """
     set_seed(seed + 10000)

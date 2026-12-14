@@ -972,7 +972,7 @@ def _build_overnight_chronicle() -> List[Dict[str, Any]]:
 
 
 def run_part4_viz_export(args: argparse.Namespace, device: torch.device) -> None:
-    """Part 4: Export Genuine RTX 5090 Trajectories, 2D PCA Maps, and Wiener SNR Spectra -> `lab/viz_data_5090.json`."""
+    """Part 4: Export Genuine RTX 5090 Trajectories, 2D PCA Maps, and Wiener SNR Spectra -> `results/viz_data_5090.json`."""
     t0_viz = time.perf_counter()
     seed = 0
     print(f"\n=== Starting Cycle 4 Part 4: Real RTX 5090 Visualization Data Export (seed={seed}) ===", flush=True)

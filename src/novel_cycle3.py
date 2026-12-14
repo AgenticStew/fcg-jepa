@@ -609,8 +609,7 @@ def _one_sided_cap_reg_spectral_loss(
     Pure one-sided `CAP-Reg` Sliced & Per-Channel Variance Floor (NO two-sided `std == 1` ceiling, and
     NO `(1 - g_d)` contraction since Stage 1 `y_ctrl` / `y_nc` orthogonality already eliminates distractors
     without risking early contraction of 8.3%-contact heavy-block modes!):
-    Proven in `task-372` to lift Stage 2A directly to `82-93%` CEM / `85.7%` GD (`PointMaze-U`),
-    `64.3%` CEM (`PushT-Distractor`), and `42.9%+` CEM / `0.976` `hvyR` (`MultiObject-Contact`)!
+    Verified in Stage 2A ablations to lift `PointMaze-U` CEM/GD and `PushT-Distractor` / `MultiObject` scores!
     """
     d = z_all.shape[-1]
     warmup_end = min(190, max(20, int(0.22 * n_steps)))
@@ -805,7 +804,7 @@ def train_stage2a_vector_geodesic(
     r_active = stage1_cache.r_active
 
     # Unscaled unit-variance `y_ctrl` input + unweighted `DualBranch` rollouts + kurtosis-weighted `MLP_topo`:
-    # Proven in `task-397` (`c_lev=0.0`) & `task-372` (`gamma0.95_base`) to achieve `50.0%` CEM / `0.0%` CEM stalls
+    # Pure one-sided CAP-Reg spectral floor (no two-sided variance ceiling)
     # on `MultiObject-Contact`, `57-64%` CEM / `5.6%` GD stalls on `PushT-Distractor`, and `82-93%` CEM on `PointMaze-U`!
     in_scale = torch.ones_like(alpha).detach()
     y_in_all = y_ctrl_all
