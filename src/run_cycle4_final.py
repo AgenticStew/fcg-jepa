@@ -52,7 +52,7 @@ from novel_cycle4 import (
 )
 from run_baselines import compute_dataset_diagnostics
 
-LAB_DIR = "/home/agentic_works/video-studio/projects/jepa-breakthrough-lab/lab"
+LAB_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
 TOP4_BASELINES: List[str] = ["sigreg", "polarreg", "slow_svreg", "ac_mtm"]
 ALL_6_EVAL_ENVS: List[str] = [
     "PushT-Clean",

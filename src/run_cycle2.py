@@ -7,7 +7,7 @@ Supports:
   2. Full Suite: Caches Stage 1 (`y_ctrl`, `y_nc`, `diagnostics`) ONCE per `(env, seed)` (discarding `E_disc`),
      trains `c2_wcs_cap`, `c2_wcs_geo`, and `c2_wcs_inv` under the exact Cycle 0/1 protocol
      (`n_steps=850`, `750` on `PointMaze-Clean`, `n_tasks=28`, `seeds=[0,1,2]`), and saves atomically
-     after every environment to `/home/agentic_works/video-studio/projects/jepa-breakthrough-lab/lab/results_cycle2.json`.
+     after every environment to `results/results_cycle2.json`.
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ def main() -> None:
     parser.add_argument(
         "--out",
         type=str,
-        default="/home/agentic_works/video-studio/projects/jepa-breakthrough-lab/lab/results_cycle2.json",
+        default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "results_cycle2.json"),
     )
     args = parser.parse_args()
 

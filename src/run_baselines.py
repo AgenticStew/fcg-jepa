@@ -8,7 +8,7 @@ Executes all 9 late-2025/2026 JEPA baselines across 3 deterministic seeds (0, 1,
   4. MultiObject-Contact (two-timescale contact arena + static & orbiting distractors)
 
 Incrementally checkpoints after each environment finishes and saves final structured JSON results to:
-  /home/agentic_works/video-studio/projects/jepa-breakthrough-lab/lab/results_cycle0_baselines.json
+  results/results_cycle0_baselines.json
 """
 
 from __future__ import annotations
@@ -93,7 +93,7 @@ def main() -> None:
     parser.add_argument(
         "--out",
         type=str,
-        default="/home/agentic_works/video-studio/projects/jepa-breakthrough-lab/lab/results_cycle0_baselines.json",
+        default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "results_cycle0_baselines.json"),
     )
     args = parser.parse_args()
 

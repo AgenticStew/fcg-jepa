@@ -6,7 +6,7 @@ under the EXACT same datasets, seeds (0, 1, 2), training budget (`n_steps=850`, 
 and closed-loop CEM / GD-MPC protocol (`n_tasks=28`) as Cycle 0 baselines.
 
 Incrementally checkpoints atomically after each environment finishes to:
-  /home/agentic_works/video-studio/projects/jepa-breakthrough-lab/lab/results_cycle1.json
+  results/results_cycle1.json
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ def main() -> None:
     parser.add_argument(
         "--out",
         type=str,
-        default="/home/agentic_works/video-studio/projects/jepa-breakthrough-lab/lab/results_cycle1.json",
+        default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "results_cycle1.json"),
     )
     args = parser.parse_args()
 

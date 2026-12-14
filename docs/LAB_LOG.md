@@ -1,6 +1,6 @@
 # JEPA Breakthrough Lab — Overnight Research Notebook
 
-**Project Directory:** `/home/agentic_works/video-studio/projects/jepa-breakthrough-lab`  
+**Repository:** `https://github.com/AgenticStew/fcg-jepa`  
 **Started:** 2026-12-13 21:56 UTC  
 **GPU:** NVIDIA GeForce RTX 5090 (32,607 MiB VRAM, CUDA 12.8, PyTorch 2.7.1)  
 **Team Roles:**

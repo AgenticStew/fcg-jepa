@@ -202,8 +202,11 @@ To satisfy Assumption~(A1) architecturally, Stage~1 trains a temporary \texttt{S
 \paragraph{Stage 2A: Pure Vector-Space Geodesic-Contact Shaping ($\sim 6.1\mathrm{s}$).}
 Operating purely on $y_{\mathrm{ctrl}} \in \R^{r_{\mathrm{active}}}$ with \emph{zero pixels} ($850$ steps, $750$ on \texttt{PointMaze-Clean}, $\mathrm{lr}=2.2\times 10^{-3}$), a 3-layer SiLU chart + BN projector $G_{\mathrm{geo}}(y_{\mathrm{ctrl}}) \to Z_{\mathrm{geo}} \in \R^{64}$ shapes a stall-free geodesic manifold via three ingredients:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{One-Sided \texttt{CAP-Reg} Spectral Floor:} After \texttt{PolarReg} warmup ($22\%$ steps), $\mathcal{L}_{\mathrm{spec}} = 1.55\big(\E[\ReLU(1 - \sigma_d(Z))^2] + 2.5\,\E_u[\ReLU(0.95 - \sigma(Zu))^2]\big)$ prevents collapse with no upper ceiling, letting maze corridors unfold freely.
-  \item \textbf{Purely Nonlinear ($0.0$-Skip) Topological Decoder:} A 3-layer LayerNorm--GELU $\mathrm{MLP}_{\mathrm{topo}}(Z_{\mathrm{geo}})$ reconstructs $y_{\mathrm{ctrl}}$ with \textbf{zero linear skip} under kurtosis weights $\mathcal{L}_{\mathrm{topo}} = \E[\alpha_i (\mathrm{MLP}_{\mathrm{topo}}(Z_{\mathrm{geo}})_i - y_{\mathrm{ctrl},i})^2]$, avoiding \emph{Global Euclidean Keypoint Pinning}.
+  \item \textbf{One-Sided \texttt{CAP-Reg} Spectral Floor:} After \texttt{PolarReg} warmup ($22\%$ steps), the one-sided spectral regularizer prevents collapse with no upper variance ceiling, letting maze corridors unfold freely:
+  \begin{equation}
+    \mathcal{L}_{\mathrm{spec}} = 1.55\Big(\E\big[\ReLU(1 - \sigma_d(Z))^2\big] + 2.5\,\E_u\big[\ReLU(0.95 - \sigma(Zu))^2\big]\Big).
+  \end{equation}
+  \item \textbf{Purely Nonlinear ($0.0$-Skip) Topological Decoder:} A 3-layer LayerNorm--GELU decoder $\mathrm{MLP}_{\mathrm{topo}}(Z_{\mathrm{geo}})$ reconstructs $y_{\mathrm{ctrl}}$ with \textbf{zero linear skip} under kurtosis weights $\mathcal{L}_{\mathrm{topo}} = \E[\alpha_i (\mathrm{MLP}_{\mathrm{topo}}(Z_{\mathrm{geo}})_i - y_{\mathrm{ctrl},i})^2]$, avoiding \emph{Global Euclidean Keypoint Pinning}.
   \item \textbf{\texttt{DualBranchResidualPredictor} + Calibrated Stasis Overshoot:} Decomposes transitions as
   \begin{equation}
     \hat{z}_{t+1} = z_t + f_{\mathrm{passive}}(z_t) + \big(\Phi(z_t, a_t) - \Phi(z_t, 0)\big),
@@ -450,6 +453,7 @@ We identified and resolved the four-way JEPA world-model dilemma---preventing co
 \paragraph{AI-Assisted Research Disclosure \& Reproducibility.}
 Autonomous AI research and coding agents assisted with literature synthesis, mathematical theorem auditing, PyTorch implementation, and multi-cycle experiment orchestration under human direction and verification on a local NVIDIA RTX~5090 GPU. Every quantitative claim, $p$-value, confidence interval, trajectory, and figure in this paper is directly reproduced from raw GPU logs released at \url{https://github.com/AgenticStew/fcg-jepa}.
 
+\clearpage
 \bibliographystyle{plainnat}
 \bibliography{references}
 

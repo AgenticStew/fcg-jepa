@@ -9,7 +9,7 @@ Supports:
      `(env, seed)` (deleting `E_disc` and `G_geo` via `del` prior to Stage 2B & evaluation), trains
      `c3_factor_wcs`, `c3_factor_wcs_noaug`, and `c3_tg_wcs` across 3 seeds `[0, 1, 2]` and all 6 evaluation
      regimes (`n_steps=850`, `750` on `PointMaze-Clean`, `n_tasks=28`), saving atomically after each
-     environment to `/home/agentic_works/video-studio/projects/jepa-breakthrough-lab/lab/results_cycle3.json`.
+     environment to `results/results_cycle3.json`.
 """
 
 from __future__ import annotations
@@ -85,7 +85,7 @@ def main() -> None:
     parser.add_argument(
         "--out",
         type=str,
-        default="/home/agentic_works/video-studio/projects/jepa-breakthrough-lab/lab/results_cycle3.json",
+        default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "results_cycle3.json"),
     )
     args = parser.parse_args()
 
