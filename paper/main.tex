@@ -288,7 +288,7 @@ Tables~\ref{tab:maze}, \ref{tab:pusht}, and~\ref{tab:multiobj} and Figure~\ref{f
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.92\textwidth]{figures/fig3_six_seed_benchmark.pdf}
-  \caption{\textbf{Camera-Ready 6-Seed Benchmark ($N=6$ seeds, $168$ closed-loop tasks/regime, $\pm 95\%$ CI error bars).} Both \texttt{FCG-JEPA (Full)} and zero-augmentation \texttt{FCG-JEPA (NoAug)} decisively outperform all 2026 baselines on navigation, contact manipulation, and resting-object retention at strict $560{,}712$-parameter parity.}
+  \caption{\textbf{Camera-Ready 6-Seed Benchmark ($N=6$ seeds, $168$ closed-loop tasks/regime, $\pm 95\%$ CI error bars, clipped to $[0, 100\%]$ on success rates).} Both \texttt{FCG-JEPA (Full)} and zero-augmentation \texttt{FCG-JEPA (NoAug)} decisively outperform all 2026 baselines on navigation, contact manipulation, and resting-object retention at strict $560{,}712$-parameter parity.}
   \label{fig:sixseed}
 \end{figure}
 
@@ -319,7 +319,7 @@ Tables~\ref{tab:maze}, \ref{tab:pusht}, and~\ref{tab:multiobj} and Figure~\ref{f
 \texttt{ac\_mtm} & $0.375 \pm 0.087$ & $0.423 \pm 0.108$ & $0.462$ & $\mathbf{1.000}$ & $0.895$ & $-0.096$ (trap) & $0.913$ \\
 \textbf{\texttt{FCG-JEPA (NoAug)}} & $\mathbf{0.911 \pm 0.087}$ & $\mathbf{0.702 \pm 0.112}$ & $\mathbf{0.000}$ & $\mathbf{1.000}$ & $\mathbf{0.953}$ & $+0.051$ & $\mathbf{0.078}$ \\
 \texttt{FCG-JEPA} (Full) & $0.881 \pm 0.125$ & $0.655 \pm 0.110$ & $\mathbf{0.000}$ & $\mathbf{1.000}$ & $0.951$ & $\mathbf{+0.058}$ & $0.081$ \\
-\textit{Welch $p$ vs.\ best base} & \textit{$2.0\times 10^{-6}$} & \textit{$0.0025$} & \textit{$0/168$ stalls} & \textit{Ceiling} & \textit{$1.3\times 10^{-5}$} & \textit{Unfolded} & \textit{$4.1\times$ lower} \\
+\textit{Welch $p$ vs.\ best base} & \textit{$2.0\times 10^{-6}$} & \textit{$0.0025$} & \textit{$0/168$ stalls} & \textit{Ceiling} & \textit{$1.3\times 10^{-5}$} & \textit{Unfolded} & \textit{$4.2\times$ lower} \\
 \bottomrule
 \end{tabular}%
 }

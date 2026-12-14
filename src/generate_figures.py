@@ -257,25 +257,36 @@ def fig3_six_seed_benchmark(c4):
         for mk, _, mcol in methods:
             m = summ[env][mk][metric]
             vals.append(m["mean"] * 100.0)
-            cis.append(m.get("ci95_halfwidth", m["std"]) * 100.0)
+            cis.append(m["ci95"] * 100.0)
             cols.append(mcol)
 
-        bars = ax.bar(x, vals, yerr=cis, capsize=2.8, width=0.68, color=cols,
-                      edgecolor="#1F2937", linewidth=0.55,
-                      error_kw={"elinewidth": 0.9, "ecolor": "#374151"}, zorder=3)
+        is_rate = metric.endswith("success_rate")
+        if is_rate:
+            err_lo = [min(c, max(0.0, v)) for v, c in zip(vals, cis)]
+            err_hi = [min(c, max(0.0, 100.0 - v)) for v, c in zip(vals, cis)]
+            yerr = [err_lo, err_hi]
+            ymin, ymax = 0.0, 114.0
+        else:
+            err_hi = cis
+            yerr = cis
+            ymin = min(-15.0, min(v - c for v, c in zip(vals, cis)) - 8.0)
+            ymax = 116.0
+
+        ax.bar(x, vals, yerr=yerr, capsize=2.8, width=0.68, color=cols,
+               edgecolor="#1F2937", linewidth=0.55,
+               error_kw={"elinewidth": 0.9, "ecolor": "#374151"}, zorder=3)
         ax.axhline(0, color="#374151", lw=0.8)
         ax.set_title(title, fontsize=9.3)
         ax.set_xticks(x)
         ax.set_xticklabels(["SIG", "Pol", "Slow", "AC", "NoAug", "Full"], fontsize=7.8)
-        ymin = min(-10, min(vals) - 18) if min(vals) < 0 else 0
-        ax.set_ylim(ymin, 114)
+        ax.set_ylim(ymin, ymax)
         ax.grid(axis="y", color=PAL["light_grid"], lw=0.7, zorder=0)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
 
-        # Annotate our two bars cleanly
+        # Annotate our two bars cleanly above the exact upper CI whisker
         for i in (4, 5):
-            ax.text(x[i], vals[i] + cis[i] + 2.0, f"{rhu(vals[i], 1):.1f}", ha="center", va="bottom",
+            ax.text(x[i], vals[i] + err_hi[i] + 2.2, f"{rhu(vals[i], 1):.1f}", ha="center", va="bottom",
                     fontsize=7.3, fontweight="bold", color="#0F766E")
 
     handles = [Rectangle((0, 0), 1, 1, fc=c, ec="#1F2937", lw=0.6) for _, _, c in methods]
