@@ -116,7 +116,7 @@ fcg-jepa/
 │   └── figures/                  # Vector PDF figures generated directly from results/
 ├── src/
 │   ├── envs.py                   # Vectorized GPU SDF physics (PushT, PointMaze, MultiObject)
-│   ├── models.py                 # Exact-parity ConvEncoder (560,712 params) & DualBranchResidualPredictor
+│   ├── models.py                 # ConvEncoder, Standard/Gated Predictors & JEPAWorldModel (560,160–560,712 params)
 │   ├── baselines.py              # 9 published 2025–2026 JEPA baselines
 │   ├── eval_mpc.py               # Disjoint-episode Ridge probes, CEM-MPC, GD-MPC & stall diagnostics
 │   ├── novel_cycle1..4.py        # Full Cycles 1–4 progression & final FCG-JEPA implementation

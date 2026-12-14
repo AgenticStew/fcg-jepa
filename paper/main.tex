@@ -86,7 +86,7 @@ Yet outside clean, unconstrained single-body benchmarks, existing paradigms frac
  & \textbf{($H+Z$)} & \textbf{Stall-Free} & \textbf{Resting Obj.} & \textbf{+ Dyn.\ Dist.} & \textbf{Splits / Slots} & \textbf{Paired Views} \\
 \midrule
 LeWM / SIGReg \citep{maes2026lewm} & Partial & No ($49.6\%$ stall) & Weak cleanly & No ($0.82/0.65$) & Yes & Yes \\
-SADL \citep{sun2026sadl} & Yes & No & No ($-0.061$) & No ($0.98/0.72$) & Yes & Yes \\
+SADL \citep{sun2026sadl} & Yes & No & No ($-0.061$) & No ($0.97/0.72$) & Yes & Yes \\
 PolarReg \citep{das2026polarreg} & Yes & No & Clean only & No ($0.98/0.93$) & Yes & Yes \\
 SVReg \citep{ren2026slowsvreg} & Yes & Clean partial & No ($-0.161$) & No ($1.00/0.40$) & Yes & Yes \\
 Slow SVReg \citep{ren2026slowsvreg} & Yes & Clean only & Clean only & No ($d_{\mathrm{St}}=0.94$) & \textbf{No} ($\mathbf{b}_t$) & Yes \\
@@ -288,7 +288,7 @@ Tables~\ref{tab:maze}, \ref{tab:pusht}, and~\ref{tab:multiobj} and Figure~\ref{f
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.92\textwidth]{figures/fig3_six_seed_benchmark.pdf}
-  \caption{\textbf{Camera-Ready 6-Seed Benchmark ($N=6$ seeds, $168$ closed-loop tasks/regime, $\pm 95\%$ CI error bars, clipped to $[0, 100\%]$ on success rates).} Both \texttt{FCG-JEPA (Full)} and zero-augmentation \texttt{FCG-JEPA (NoAug)} decisively outperform all 2026 baselines on navigation, contact manipulation, and resting-object retention at strict $560{,}712$-parameter parity.}
+  \caption{\textbf{Camera-Ready 6-Seed Benchmark ($N=6$ seeds, $168$ closed-loop tasks/regime, $\pm 95\%$ CI error bars, clipped to $[0, 100\%]$ on success rates).} Both \texttt{FCG-JEPA (Full)} and zero-augmentation \texttt{FCG-JEPA (NoAug)} decisively outperform all 2026 baselines on navigation, contact manipulation, and resting-object retention at strict parameter parity ($560{,}160\text{--}560{,}712$ params).}
   \label{fig:sixseed}
 \end{figure}
 

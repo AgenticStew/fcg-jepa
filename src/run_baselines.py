@@ -85,7 +85,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run Cycle 0 JEPA World Model Baseline Suite")
     parser.add_argument("--n-eps", type=int, default=400)
     parser.add_argument("--ep-len", type=int, default=40)
-    parser.add_argument("--n-steps", type=int, default=1000)
+    parser.add_argument("--n-steps", type=int, default=850)
     parser.add_argument("--batch-size", type=int, default=256)
     parser.add_argument("--lr", type=float, default=1.8e-3)
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
