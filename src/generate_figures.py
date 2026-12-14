@@ -5,6 +5,7 @@ for GitHub README) directly from verified RTX 5090 JSON logs in `results/`.
 """
 import json
 import os
+from decimal import Decimal, ROUND_HALF_UP
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -45,6 +46,12 @@ PAL = {
     "slate": "#4B5563",
     "light_grid": "#E5E7EB",
 }
+
+
+def rhu(val, ndigits=1):
+    """Standard half-up rounding matching paper tables."""
+    q = Decimal("1") if ndigits == 0 else Decimal("1." + "0" * ndigits)
+    return float(Decimal(f"{float(val):.10f}").quantize(q, rounding=ROUND_HALF_UP))
 
 
 def save_both(fig, stem):
@@ -116,7 +123,7 @@ def fig1_stage1_wiener(viz):
     ax2.bar(x + w / 2, after, w, label=r"Filtered $y_{\mathrm{ctrl}}$", color=after_cols, edgecolor="#1F2937", lw=0.6, zorder=3)
 
     for i, val in enumerate(after_raw):
-        txt = f"{val*100:.1f}%" if abs(val) >= 0.01 else f"{val*100:.1f}%"
+        txt = f"{rhu(val*100, 1):.1f}%"
         ax2.text(x[i] + w / 2, max(0.03, after[i]) + 0.025, txt, ha="center", va="bottom",
                  fontsize=7.3, fontweight="bold", color=after_cols[i])
 
@@ -268,7 +275,7 @@ def fig3_six_seed_benchmark(c4):
 
         # Annotate our two bars cleanly
         for i in (4, 5):
-            ax.text(x[i], vals[i] + cis[i] + 2.0, f"{vals[i]:.1f}", ha="center", va="bottom",
+            ax.text(x[i], vals[i] + cis[i] + 2.0, f"{rhu(vals[i], 1):.1f}", ha="center", va="bottom",
                     fontsize=7.3, fontweight="bold", color="#0F766E")
 
     handles = [Rectangle((0, 0), 1, 1, fc=c, ec="#1F2937", lw=0.6) for _, _, c in methods]
@@ -310,9 +317,9 @@ def fig4_ablations_and_rollouts(ab, viz):
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     for yi, c, s in zip(y, cems, stalls):
-        ax.text(c + 1.5, yi + h / 2, f"{c:.1f}%", va="center", fontsize=7.2, color="#0F766E", fontweight="bold")
+        ax.text(c + 1.5, yi + h / 2, f"{rhu(c, 1):.1f}%", va="center", fontsize=7.2, color="#0F766E", fontweight="bold")
         if s >= 2.0:
-            ax.text(s + 1.5, yi - h / 2, f"{s:.1f}%", va="center", fontsize=7.0, color=PAL["crimson"])
+            ax.text(s + 1.5, yi - h / 2, f"{rhu(s, 1):.1f}%", va="center", fontsize=7.0, color=PAL["crimson"])
     ax.legend(loc="lower right", frameon=True, facecolor="white", fontsize=7.6)
 
     # Panel (b): PushT-Distractor real rollout
@@ -356,7 +363,6 @@ def fig4_ablations_and_rollouts(ab, viz):
     ax3.set_title(f"(c) MultiObject-Contact (err={mfcg['min_heavy_dist']:.3f})", fontsize=9.0)
     ax3.legend(loc="upper left", fontsize=7.0, frameon=True, facecolor="white", framealpha=0.88)
 
-    fig.tight_layout()
     save_both(fig, "fig4_ablations_and_rollouts")
 
 

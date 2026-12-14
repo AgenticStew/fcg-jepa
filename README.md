@@ -5,7 +5,7 @@
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-0D9488.svg)](paper/fcg_jepa_paper.pdf)
 [![LaTeX Source](https://img.shields.io/badge/arXiv-LaTeX%20Source-2563EB.svg)](paper/main.tex)
 [![License: MIT](https://img.shields.io/badge/License-MIT-E8A54B.svg)](LICENSE)
-[![Params: 560,712](https://img.shields.io/badge/Test--Time%20Params-560%2C712%20(Exact%20Parity)-10B981.svg)](#architecture--strict-fairness)
+[![Params: 560,712](https://img.shields.io/badge/Test--Time%20Params-560%2C712%20(Exact%20Parity)-10B981.svg)](#core-mechanism)
 
 ---
 
@@ -26,7 +26,9 @@ We prove the **Whitened Causal-Innovation Subspace Identifiability Theorem** and
 
 ---
 
-## Core Mechanism (Three Decoupled Stages $\to$ One Standard JEPA)
+## Core Mechanism
+
+*Three decoupled training stages compiled into one standard `560,712`-parameter JEPA at zero inference overhead:*
 
 1. **Stage 1 — Whitened Empirical-Wiener Causal Subspace Discovery (`~7.0s`):**
    An unsupervised spatial-moment chart extracts object features $\to$ **reduced-rank ZCA whitening** makes controllable and exogenous subspaces strictly orthogonal ($\operatorname{col}(A_{\mathrm{wh}}) \perp \operatorname{col}(B_{\mathrm{wh}})$) $\to$ within-episode ANOVA + AR(2) drift cancellation removes static wallpaper and predictable orbiting orbs $\to$ cross-fitted $k \in \{1, 3\}$ counterfactuals calibrated against a **`16×` action-permutation null** apply **Empirical Wiener Shrinkage** ($g_i = \max(0, 1 - c/\mu_i)$, $c = 1.65$) plus **unsupervised innovation-kurtosis mode weights** $\alpha_i$.
@@ -66,7 +68,7 @@ Every architectural piece is causally isolated in [`results/results_cycle4_ablat
   <img src="assets/fig4_ablations_and_rollouts.png" alt="7-Row Component Ablation and Manipulation Rollouts" width="95%" />
 </p>
 
-### Complete Overnight Discovery Log (All 24 Prototypes, Cycles 0 $\to$ 4)
+### Complete Overnight Discovery Log (All 24 Prototypes, Cycles 0 → 4)
 
 All negative results, dead ends, and pivots across Cycles 0–4 are documented transparently in [`docs/LAB_LOG.md`](docs/LAB_LOG.md) and [`paper/fcg_jepa_paper.pdf`](paper/fcg_jepa_paper.pdf) (Section 7):
 
@@ -129,7 +131,7 @@ fcg-jepa/
 
 ## Honest Limitations
 
-- **`MultiObject-Contact` Agent-Proximity Shortcut:** Blind `AC-MTM` (`heavy_resting_r2 = -0.041`) statistically ties `FCG-JEPA` on 3-body CEM (`38.1%` vs. `32.1%`, `p = 0.368`) because goal images finish with the expert pusher adjacent to the moved heavy block. Evaluating neutral-agent-return goal images is important future work.
+- **`MultiObject-Contact` Agent-Proximity Shortcut:** Blind `AC-MTM` (`heavy_resting_r2 = -0.041`) statistically ties `FCG-JEPA` on 3-body CEM (`38.1%` vs. `32.1%`, `p_pair = 0.368`, `p_welch = 0.434`) because goal images finish with the expert pusher adjacent to the moved heavy block. Evaluating neutral-agent-return goal images is important future work.
 - **Stage-1 Spatial-Moment Scope:** Stage 1 currently uses a 2D spatial-moment chart suited to top-down `32×32` environments. Scaling to 3D articulated robotics and natural video requires replacing the 2D splat chart with frozen ViT / DINOv2 / V-JEPA 2 patch tokens while preserving the same reduced-rank ZCA whitening and Empirical Wiener machinery.
 - **Reward-Free Boundary:** As shown by Pendharkar (`arXiv:2606.30068`), any reward-free controllability filter drops exogenous task cues (e.g., traffic lights) unless paired with task signals.
 

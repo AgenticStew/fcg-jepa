@@ -2,7 +2,7 @@
 Cycle 2 Unified Method: `WCS-JEPA` (Whitened Causal-Subspace Wiener Distillation + Dual-Branch CAP-Reg).
 
 Implements Hydrogen 5's audited Whitened Causal-Innovation Subspace Identifiability Theorem
-(`research/h5_whitened_causal_theorem_audit.md` Part D) and unifies Cycle 1's two complementary breakthroughs:
+(`docs/h5_whitened_causal_theorem_audit.md` Part D) and unifies Cycle 1's two complementary breakthroughs:
   - Stage 1 (`WhitenedCausalDiscovery`):
       1A. Training-only visual discovery encoder `E_disc` (`PolarReg(H_disc)` + multi-step rollout + `k=1,3` Action-NCE,
           ZERO deletion gradients, discarded before evaluation/MPC -> zero extra test-time parameters!).

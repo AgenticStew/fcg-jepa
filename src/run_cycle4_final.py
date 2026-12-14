@@ -6,22 +6,22 @@ Modes (`--mode`):
      - Runs `fcg_jepa` and `fcg_jepa_noaug` across 6 deterministic seeds `[0, 1, 2, 3, 4, 5]`
        (`6 x 28 = 168` closed-loop planning tasks/regime) on ALL 6 evaluation regimes.
      - Imports `seeds 0, 1, 2` for the Top 4 Published 2026 Baselines (`sigreg`, `polarreg`,
-       `slow_svreg`, `ac_mtm`) from `lab/results_cycle0_baselines.json` and runs `seeds 3, 4, 5`
+       `slow_svreg`, `ac_mtm`) from `results/results_cycle0_baselines.json` and runs `seeds 3, 4, 5`
        under identical budget (`n_steps=850`, `750` on `PointMaze-Clean`, `n_tasks=28`).
      - Computes 6-seed `mean`, `std`, `95% CI`, and exact paired t-test (`ttest_rel`), Welch t-test
        (`ttest_ind(equal_var=False)`), and Wilcoxon signed-rank p-values via `scipy.stats`.
-     - Saves atomically after each environment to `lab/results_cycle4_final.json`.
+     - Saves atomically after each environment to `results/results_cycle4_final.json`.
   2. `ablations`:
      - Runs the 3 new isolated component ablations (`abl_no_kurtosis`, `abl_linear_pin`,
        `abl_no_dual_stasis`) across `seeds = [0, 1, 2]` on the 4 stress regimes (`PushT-Distractor`,
        `PushT-OOD-Distractor`, `PointMaze-U`, `MultiObject-Contact`) reusing cached Stage 1.
      - Assembles the complete 7-row component ablation table combining `fcg_jepa`, `fcg_jepa_noaug`,
        `abl_no_kurtosis`, `abl_linear_pin`, `abl_no_dual_stasis`, `c3_tg_wcs` (Cycle 3), and
-       `c1_cap_reg` (Cycle 1) into `lab/results_cycle4_ablations.json`.
+       `c1_cap_reg` (Cycle 1) into `results/results_cycle4_ablations.json`.
   3. `viz`:
      - Exports genuine `seed=0` RTX 5090 visualization datasets (`stage1_wiener_spectra`,
        `pointmaze_u_maps`, `pusht_distractor_rollouts`, `multiobject_rollouts`, `overnight_chronicle`)
-       to compact `< 500 KB` `lab/viz_data_5090.json`.
+       to compact `< 500 KB` `results/viz_data_5090.json`.
   4. `all`: Executes `verify6`, `ablations`, and `viz` sequentially.
 """
 
@@ -234,7 +234,7 @@ def compute_regime_statistical_tests(
 
 
 def run_part2_6seed_verification(args: argparse.Namespace, device: torch.device) -> None:
-    """Part 2: 6-Seed Statistical Proof (`seeds = 0..5`) -> `lab/results_cycle4_final.json`."""
+    """Part 2: 6-Seed Statistical Proof (`seeds = 0..5`) -> `results/results_cycle4_final.json`."""
     t0_part2 = time.perf_counter()
     seeds_6 = [0, 1, 2, 3, 4, 5]
     all_methods = CYCLE4_PRIMARY_METHODS + TOP4_BASELINES
@@ -308,7 +308,7 @@ def run_part2_6seed_verification(args: argparse.Namespace, device: torch.device)
                 "methods": all_methods,
                 "novel_methods": list(CYCLE4_PRIMARY_METHODS),
                 "top4_published_baselines": list(TOP4_BASELINES),
-                "baseline_seeds_0_1_2_source": "lab/results_cycle0_baselines.json",
+                "baseline_seeds_0_1_2_source": "results/results_cycle0_baselines.json",
                 "baseline_seeds_3_4_5_source": "newly_executed_in_cycle4_rtx5090",
                 "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else "CPU",
                 "pytorch_version": torch.__version__,
@@ -498,7 +498,7 @@ def run_part2_6seed_verification(args: argparse.Namespace, device: torch.device)
 
 
 def run_part3_ablations(args: argparse.Namespace, device: torch.device) -> None:
-    """Part 3: 3 Remaining Isolated Component Ablations + Complete 7-Row Ablation Table -> `lab/results_cycle4_ablations.json`."""
+    """Part 3: 3 Remaining Isolated Component Ablations + Complete 7-Row Ablation Table -> `results/results_cycle4_ablations.json`."""
     t0_part3 = time.perf_counter()
     seeds_3 = [0, 1, 2]
 

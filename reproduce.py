@@ -11,6 +11,7 @@ Examples:
   python reproduce.py --baselines      # Full Cycle 0 9-baseline survey (3 seeds x 6 regimes)
 """
 import argparse
+from decimal import Decimal, ROUND_HALF_UP
 import json
 import os
 import subprocess
@@ -19,6 +20,12 @@ import sys
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC_DIR = os.path.join(REPO_ROOT, "src")
 RESULTS_DIR = os.path.join(REPO_ROOT, "results")
+
+
+def rhu(val, ndigits=1):
+    """Standard half-up rounding matching paper tables and figures."""
+    q = Decimal("1") if ndigits == 0 else Decimal("1." + "0" * ndigits)
+    return float(Decimal(f"{float(val):.10f}").quantize(q, rounding=ROUND_HALF_UP))
 
 
 def print_tables():
@@ -35,29 +42,29 @@ def print_tables():
         print("  " + "-" * (len(header) - 2))
         for m in ["sigreg", "polarreg", "slow_svreg", "ac_mtm", "fcg_jepa_noaug", "fcg_jepa"]:
             d = c4["summary"][env][m]
-            cem = f"{d['cem_success_rate']['mean']*100:5.1f}±{d['cem_success_rate']['std']*100:4.1f}%"
-            gd = f"{d['gd_success_rate']['mean']*100:5.1f}±{d['gd_success_rate']['std']*100:4.1f}%"
-            st = f"{d['gd_stall_rate']['mean']*100:5.1f}%"
+            cem = f"{rhu(d['cem_success_rate']['mean']*100, 1):5.1f}±{rhu(d['cem_success_rate']['std']*100, 1):4.1f}%"
+            gd = f"{rhu(d['gd_success_rate']['mean']*100, 1):5.1f}±{rhu(d['gd_success_rate']['std']*100, 1):4.1f}%"
+            st = f"{rhu(d['gd_stall_rate']['mean']*100, 1):5.1f}%"
             if "heavy_resting_r2" in d:
-                kp = f"hvy={d['heavy_resting_r2']['mean']:+.3f}"
+                kp = f"hvy={rhu(d['heavy_resting_r2']['mean'], 3):+.3f}"
             elif "block_resting_r2" in d:
-                kp = f"blk={d['block_resting_r2']['mean']:+.3f}"
+                kp = f"blk={rhu(d['block_resting_r2']['mean'], 3):+.3f}"
             elif "geodesic_spearman" in d:
-                kp = f"geoS={d['geodesic_spearman']['mean']:+.3f}"
+                kp = f"geoS={rhu(d['geodesic_spearman']['mean'], 3):+.3f}"
             else:
-                kp = f"ag={d['agent_r2']['mean']:+.3f}"
+                kp = f"ag={rhu(d['agent_r2']['mean'], 3):+.3f}"
             if "distractor_dyn_r2" in d and "distractor_static_r2" in d:
-                dist = f"{d['distractor_dyn_r2']['mean']:+.2f} / {d['distractor_static_r2']['mean']:+.2f}"
+                dist = f"{rhu(d['distractor_dyn_r2']['mean'], 3):+.3f} / {rhu(d['distractor_static_r2']['mean'], 3):+.3f}"
             else:
                 dist = "clean"
-            nd = f"{d['null_action_drift']['mean']:.3f}"
+            nd = f"{rhu(d['null_action_drift']['mean'], 3):.3f}"
             print(f"  {m:18s} | {cem:13s} | {gd:13s} | {st:10s} | {kp:16s} | {dist:15s} | {nd:11s}")
 
     print("\n=== 7-Row Isolated Component Ablation (PointMaze-U, Seeds 0..2) ===")
     pm = ab["seven_row_summary"]["PointMaze-U"]
     for m in ["fcg_jepa", "fcg_jepa_noaug", "abl_no_kurtosis", "abl_linear_pin", "abl_no_dual_stasis", "c3_tg_wcs", "c1_cap_reg"]:
         d = pm[m]
-        print(f"  {m:20s} | CEM: {d['cem_success_rate']['mean']*100:5.1f}% | GD: {d['gd_success_rate']['mean']*100:5.1f}% | GD Stall: {d['gd_stall_rate']['mean']*100:5.1f}% | geoS: {d['geodesic_spearman']['mean']:.3f}")
+        print(f"  {m:20s} | CEM: {rhu(d['cem_success_rate']['mean']*100, 1):5.1f}% | GD: {rhu(d['gd_success_rate']['mean']*100, 1):5.1f}% | GD Stall: {rhu(d['gd_stall_rate']['mean']*100, 1):5.1f}% | geoS: {rhu(d['geodesic_spearman']['mean'], 3):.3f}")
 
 
 def run_quick():

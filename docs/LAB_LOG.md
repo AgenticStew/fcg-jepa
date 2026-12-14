@@ -3,19 +3,19 @@
 **Repository:** `https://github.com/AgenticStew/fcg-jepa`  
 **Started:** 2026-12-13 21:56 UTC  
 **GPU:** NVIDIA GeForce RTX 5090 (32,607 MiB VRAM, CUDA 12.8, PyTorch 2.7.1)  
-**Team Roles:**
-- **Neon (Gemini 4 Neon XHigh):** Principal Investigator — deep synthesis, mathematical formulation, failure analysis, cycle pivots, paper & narrative direction.
-- **Carbon (Gemini 4 Carbon High, persistent separate session):** Lead Research Engineer — PyTorch architecture, vectorized GPU physics/rendering, baseline implementations, novel method coding & RTX 5090 training/MPC execution.
-- **Hydrogen Agents (Gemini 4 Hydrogen High):** Parallel Research & Verification Specialists — literature surveys, prior-art novelty audits, ablation sweeps, Reviewer #2 critiques, and visual/factual QA.
+**Workflow Roles:**
+- **Principal Investigator Agent:** Deep synthesis, mathematical formulation, failure analysis, cycle pivots, and paper direction.
+- **Research Engineer Agent (persistent GPU session):** PyTorch architecture, vectorized GPU physics/rendering, baseline implementations, novel method coding, and RTX 5090 training/MPC execution.
+- **Parallel Verification & Specialist Agents:** Literature surveys, prior-art novelty audits, theorem critiques, ablation sweeps, and QA.
 
 ---
 
 ## Phase 1 — Literature Synthesis (Completed 22:07 UTC)
 
-Three parallel Hydrogen agents audited the December 2026 JEPA frontier:
-- `research/h1_regularization_gaps.md` — Regularization & content-geometry matrix across 11 papers (`LeWM`, `QQWorld`, `PolarReg`, `SADL`, `SCALE`, `Slow SVReg`, `MotionJEPA`, `AVL-JEPA`, `CALI`, `C-JEPA`, `LRC-JEPA`).
-- `research/h2_planning_rollout_gaps.md` — Planning stalls (`Stuck in Place` `2611.25415`, >=96% hallucinated-progress stalls), geodesic/wall traps (`H-JEPA`, `InJePA`, `TD-JEPA`, `Value-Guided`), rollout contraction (`ControlJEPA`), stochastic branching (`MoP-JEPA`).
-- `research/h3_novelty_audit.md` — Exhaustive novelty audit preventing reinvention.
+Three parallel specialist agents audited the December 2026 JEPA frontier:
+- `docs/h1_regularization_gaps.md` — Regularization & content-geometry matrix across 11 papers (`LeWM`, `QQWorld`, `PolarReg`, `SADL`, `SCALE`, `Slow SVReg`, `MotionJEPA`, `AVL-JEPA`, `CALI`, `C-JEPA`, `LRC-JEPA`).
+- `docs/h2_planning_rollout_gaps.md` — Planning stalls (`Stuck in Place` `2611.25415`, >=96% hallucinated-progress stalls), geodesic/wall traps (`H-JEPA`, `InJePA`, `TD-JEPA`, `Value-Guided`), rollout contraction (`ControlJEPA`), stochastic branching (`MoP-JEPA`).
+- `docs/h3_novelty_audit.md` — Exhaustive novelty audit preventing reinvention.
 
 ### Confirmed Greenfield White Space (Zero Prior-Art Scoop)
 No published 2025–2026 method simultaneously achieves:
@@ -26,11 +26,11 @@ No published 2025–2026 method simultaneously achieves:
 
 ---
 
-## Cycle 0 — Benchmark Suite & Baseline Reproduction (In Progress)
-*Handed off to Carbon (`handoffs/cycle_00_benchmark_spec.md`) to construct 4 visual GPU benchmarks + 8 faithful 2026 baselines and verify documented failure modes on the RTX 5090.*
+## Cycle 0 — Benchmark Suite & Baseline Reproduction (Completed)
+*Constructed 4 vectorized visual GPU benchmarks + 9 faithful 2025–2026 baselines and verified documented failure modes on the RTX 5090.*
 
-### Cycle 0 Completed (00:22 UTC, Carbon Session `64f54315-8596-4290-80e8-b1d9efc58f96`)
-- **Total RTX 5090 runtime:** 857.94s (14.30 min) across 9 baselines × 3 seeds × 5 training envs + OOD = 162 full evaluations (`lab/results_cycle0_baselines.json`, `handoffs/cycle_00_carbon_to_neon.md`).
+### Cycle 0 Completed (00:22 UTC)
+- **Total RTX 5090 runtime:** 857.94s (14.30 min) across 9 baselines × 3 seeds × 5 training envs + OOD = 162 full evaluations (`results/results_cycle0_baselines.json`).
 - **Key Baseline Findings (All 9 Published 2025–2026 Methods Fail the Unified Challenge):**
   1. `svreg` erases resting T-block even on `PushT-Clean` (`block_resting_r2 = -0.161`, `CEM = 0.262`, `GD = 0.012`).
   2. `slow_svreg` rescues `PushT-Clean` (`block_resting_r2 = 0.525`, `CEM = 0.405`), **but collapses catastrophically under distractors** (`dSt = 0.941`, `block_resting_r2 = -0.563`, `CEM = 0.024` on `PushT-Distractor`; `CEM = 0.012` on `PointMaze-U`; `CEM = 0.036` on `MultiObject-Contact`).
@@ -41,15 +41,15 @@ No published 2025–2026 method simultaneously achieves:
 
 ---
 
-## Cycle 1 — Four Distinct Novel Hypotheses Head-to-Head (In Progress)
-Handed off to Carbon (`handoffs/cycle_01_neon_to_carbon.md`, resuming session `64f54315-8596-4290-80e8-b1d9efc58f96`) to implement and benchmark 4 distinct novel JEPA formulations across all 6 eval regimes on the RTX 5090:
+## Cycle 1 — Four Distinct Novel Hypotheses Head-to-Head (Completed)
+Implemented and benchmarked 4 distinct novel JEPA formulations across all 6 eval regimes on the RTX 5090:
 1. `c1_cap_reg` — Controllability-Gated Peak-Action Spectral Regularization (`CAP-Reg`).
 2. `c1_causal_geodesic` — Multi-Horizon Action-Contrastive + In-Episode Geodesic Forward-NCE + Contact-Surprise + Stasis Calibration (`CGeo-JEPA`).
 3. `c1_dueling_surprise` — Dual-Level Backbone-Preserving (`H`-PolarReg) + Causal Projector Filtering (`DualSurp-JEPA`).
 4. `c1_causal_bisim` — Multi-Step Action-Affordance / Causal Reachability Metric (`CBisim-JEPA`).
 
-### Cycle 1 Completed (01:02 UTC, Carbon Session `64f54315-8596-4290-80e8-b1d9efc58f96`)
-- **Total RTX 5090 runtime:** 1022.1s (17.04 min) across 4 novel methods × 3 seeds × 6 eval regimes (`lab/results_cycle1.json`, `handoffs/cycle_01_carbon_to_neon.md`).
+### Cycle 1 Completed (01:02 UTC)
+- **Total RTX 5090 runtime:** 1022.1s (17.04 min) across 4 novel methods × 3 seeds × 6 eval regimes (`results/results_cycle1.json`).
 - **Breakthroughs & Post-Mortems:**
   1. **`c1_cap_reg` (DualBranchResidualPredictor + Stasis Overshoot + SVReg)** shattered ALL clean ceilings:
      - `PointMaze-Clean`: **`CEM = 0.988 ± 0.017`** (`100%` on 2/3 seeds vs best C0 `0.417`!), **`GD = 0.893 ± 0.058`** (vs `0.405`), **`gd_stall = 0.0%`** (vs `50.2%`), **`geoS = 0.969 > eucS = 0.881`**!
@@ -59,17 +59,17 @@ Handed off to Carbon (`handoffs/cycle_01_neon_to_carbon.md`, resuming session `6
   3. **`c1_causal_geodesic`** slashed `gd_stall_rate` to `3.0%–8.2%` everywhere and set new records on `PushT-OOD-Distractor` (`CEM = 0.179`, `null_drift = 1.19` vs `10.50`) and `PointMaze-U` (`GD = 0.167`), but isotropic mean compression leaked static distractors (`dSt = 0.34–0.75`).
   4. **`c1_causal_bisim`** kept `Heavy-Rest R²_H = 0.36` and `OOD agent_r2 = 0.819`, but local 3-step affordances are translationally identical in corridors (`PointMaze geoS = 0.050`).
 
-### Hydrogen 5 Mathematical Audit Completed (00:31 UTC, `research/h5_whitened_causal_theorem_audit.md`)
+### Mathematical Theorem Audit Completed (00:31 UTC, `docs/h5_whitened_causal_theorem_audit.md`)
 - Confirmed **ZERO exact 2022–2026 scoop** on our **Whitened Causal-Innovation Subspace Identifiability** pipeline.
 - Supplied 4 mathematical repairs: (1) reduced-rank ZCA whitening onto `range(Sigma_H)` (avoiding Tikhonov orthogonality leak), (2) multi-horizon `k in {1, 3}` single-model uniform-action counterfactual innovations (handling relative-degree >= 2 physics), (3) **Action-Permutation Null / Split-Half Empirical Wiener Shrinkage** (`g_i = max(0, 1 - c / mu_i)`) eliminating hand-tuned rank `r` and `0.035 * lam_max` rare-object truncation, and (4) within-subspace unit-variance equalization + nonlinear end-to-end distillation.
 
 ---
 
-## Cycle 2 — `WCS-JEPA` Unification (Whitened Causal-Subspace Wiener Distillation + DualBranch CAP-Reg) (In Progress)
-Handed off to Carbon (`handoffs/cycle_02_neon_to_carbon.md`, resuming session `64f54315-8596-4290-80e8-b1d9efc58f96`) to test 3 clean `WCS-JEPA` variants with direct Stage-1 Theorem diagnostics on the RTX 5090.
+## Cycle 2 — `WCS-JEPA` Unification (Whitened Causal-Subspace Wiener Distillation + DualBranch CAP-Reg) (Completed)
+Evaluated 3 clean `WCS-JEPA` variants with direct Stage-1 Theorem diagnostics on the RTX 5090.
 
-### Cycle 2 Completed (02:06 UTC, Carbon Session `64f54315-8596-4290-80e8-b1d9efc58f96`)
-- **Total RTX 5090 runtime:** 826.93s (13.78 min) across 3 `WCS-JEPA` variants × 3 seeds × 6 eval regimes (`lab/results_cycle2.json`, `handoffs/cycle_02_carbon_to_neon.md`).
+### Cycle 2 Completed (02:06 UTC)
+- **Total RTX 5090 runtime:** 826.93s (13.78 min) across 3 `WCS-JEPA` variants × 3 seeds × 6 eval regimes (`results/results_cycle2.json`).
 - **Stage-1 Whitened Empirical-Wiener Theorem Empirically Proven (~7.0s warm per `(env, seed)`):**
   - `PushT-Distractor`: `y_ctrl` achieved `agent_r2 = 0.990`, **`block_resting_r2 = 0.965`**, **`dDyn = -0.004`** (from `1.000`), **`dSt = -0.081`** (from `0.979`).
   - `MultiObject-Contact`: `y_ctrl` achieved `agent_r2 = 0.993`, **`light_puck_r2 = 0.983`**, **`heavy_resting_r2 = 0.976`** (on an 8.3%-contact heavy block!), **`dDyn = -0.008`**, **`dSt = -0.088`** (`k_nc = 6.0 ± 0.0`).
@@ -85,11 +85,11 @@ Handed off to Carbon (`handoffs/cycle_02_neon_to_carbon.md`, resuming session `6
 
 ---
 
-## Cycle 3 — Factorized Causal-Geometric JEPA (`FCG-JEPA` / `TG-WCS`) Unifying 98.8% Geodesic Planning + 97.6% Resting-Object Causal Subspace + Zero-Shot OOD (In Progress)
-Handed off to Carbon (`handoffs/cycle_03_neon_to_carbon.md`, resuming session `64f54315-8596-4290-80e8-b1d9efc58f96`) to test 3 clean Cycle-3 architectures (`c3_tg_wcs`, `c3_factor_wcs`, `c3_factor_wcs_noaug`) with a mandatory 25s pre-flight gate on `PointMaze-U`, `MultiObject-Contact`, and `PushT-Distractor`.
+## Cycle 3 — Factorized Causal-Geometric JEPA (`FCG-JEPA` / `TG-WCS`) Unifying 98.8% Geodesic Planning + 97.6% Resting-Object Causal Subspace + Zero-Shot OOD (Completed)
+Evaluated 3 clean Cycle-3 architectures (`c3_tg_wcs`, `c3_factor_wcs`, `c3_factor_wcs_noaug`) with a mandatory 25s pre-flight gate on `PointMaze-U`, `MultiObject-Contact`, and `PushT-Distractor`.
 
-### Cycle 3 Completed (03:28 UTC, Carbon Session `64f54315-8596-4290-80e8-b1d9efc58f96`)
-- **Total RTX 5090 runtime:** 648.21s (10.80 min) across 3 Cycle-3 variants × 3 seeds × 6 eval regimes (`lab/results_cycle3.json`, `handoffs/cycle_03_carbon_to_neon.md`).
+### Cycle 3 Completed (03:28 UTC)
+- **Total RTX 5090 runtime:** 648.21s (10.80 min) across 3 Cycle-3 variants × 3 seeds × 6 eval regimes (`results/results_cycle3.json`).
 - **6-for-6 Breakthrough Achieved by `FCG-JEPA` (`c3_factor_wcs`, 560,712 test-time params — 100% parameter parity):**
   - `PointMaze-U`: **`CEM = 65.5% ± 16.8%`** (`7.9×` best prior `8.3%`), **`GD = 72.6% ± 18.8%`** (`4.3×` best prior `16.7%`), **`0.0%` stalls**, `geoS = 0.938`, `dDyn = -0.006`. (`noaug` matched at `65.5%` CEM / `69.0%` GD / `0.0%` stalls!)
   - `PointMaze-Clean`: **`CEM = 97.6% ± 1.7%`** (`100%` on seed 0; vs `41.7%` best baseline), **`GD = 77.4%`**, **`0.0%` stalls**, `geoS = 0.956 > eucS = 0.891`.
@@ -101,24 +101,23 @@ Handed off to Carbon (`handoffs/cycle_03_neon_to_carbon.md`, resuming session `6
 
 ---
 
-## Cycle 4 — Camera-Ready Surgical OOD Polish, 6-Seed Statistical Proof (`n=168` tasks/regime), Full Component Ablations & Real 5090 Visualization Export (COMPLETED)
-Handed off to Carbon (`handoffs/cycle_04_neon_to_carbon.md`, resuming session `64f54315-8596-4290-80e8-b1d9efc58f96`) to lock in the OOD crimson-orb fix, run 6-seed (`seeds 0..5`) statistical verification against the top 4 published 2026 baselines with exact Welch/Wilcoxon p-values, execute the 3 missing component ablations, and export real 5090 latent PCA maps, SNR eigenvalue spectra, and closed-loop rollout trajectories (`lab/viz_data_5090.json`) for our paper and twin videos.
+## Cycle 4 — Camera-Ready Surgical OOD Polish, 6-Seed Statistical Proof (`n=168` tasks/regime), Full Component Ablations & Real 5090 Visualization Export (Completed)
+Locked in the OOD crimson-orb fix, ran 6-seed (`seeds 0..5`) statistical verification against the top 4 published 2026 baselines with exact Welch/Wilcoxon p-values, executed the 3 missing component ablations, and exported real RTX 5090 latent PCA maps, SNR eigenvalue spectra, and closed-loop rollout trajectories (`results/viz_data_5090.json`).
 
-### Cycle 4 Completed (04:55 UTC, Carbon Session `64f54315-8596-4290-80e8-b1d9efc58f96`)
-- **Deliverables:** `lab/novel_cycle4.py`, `lab/run_cycle4_final.py`, `lab/results_cycle4_final.json` (`742.1 KB`, 6 seeds × 28 tasks = `168` closed-loop tasks/regime), `lab/results_cycle4_ablations.json` (`398.7 KB`, 7-row component ablation), `lab/viz_data_5090.json` (`151.2 KB`, real `seed=0` RTX 5090 spectra, PCA maps & trajectories), `handoffs/cycle_04_carbon_to_neon.md`. Entire `lab/` footprint: **`3.6 MB`**.
+### Cycle 4 Completed (04:55 UTC)
+- **Deliverables:** `src/novel_cycle4.py`, `src/run_cycle4_final.py`, `results/results_cycle4_final.json` (`742.1 KB`, 6 seeds × 28 tasks = `168` closed-loop tasks/regime), `results/results_cycle4_ablations.json` (`398.7 KB`, 7-row component ablation), `results/viz_data_5090.json` (`151.2 KB`, real `seed=0` RTX 5090 spectra, PCA maps & trajectories).
 - **6-Seed Statistical Proof (`N = 6`, `560,712`-param exact parity vs. `sigreg`, `polarreg`, `slow_svreg`, `ac_mtm`):**
-  - `PointMaze-U`: **`77.4% ± 11.0%` CEM** (`8.7×` best baseline `8.9%`, `p_pair = 0.0010, p_welch = 0.00017`), **`75.0% ± 8.3%` GD** (`8.4×` `8.9%`, `p_pair = 2.0e-6`), **`0.0%` stalls (`0/168`)**, `geoS = 0.937` (`0.942 noaug`), `dDyn = 0.029`, `dSt = 0.103`, `nullD = 0.078`.
-  - `PointMaze-Clean`: **`91.1% ± 8.7%` noaug / `88.1% ± 12.5%` full CEM** (vs `37.5%`, `p_welch = 2.0e-6`), **`70.2% / 65.5%` GD**, **`0.0%` stalls (`0/168`)**, `geoS = 0.953 > eucS = 0.891` (`+0.062` unfolded vs `-0.097` wall trap).
-  - `PushT-Clean`: **`85.7% ± 3.6%` noaug / `80.9% ± 4.9%` full CEM** (vs `46.4%`, `p_welch <= 1e-6`), **`68.4% ± 4.8%` GD** (`2.5×` `27.4%`, `p_welch = 1e-6`), `stGD = 9.7%`, `block_resting_r2 = 0.962–0.964` (`p = 4e-6`), `nullD = 0.047–0.050`.
-  - `PushT-Distractor`: **`56.6% ± 8.4%` noaug / `49.4% ± 8.6%` full CEM** (vs `26.2%` `ac_mtm`, `5.9%` `sigreg`, `3.0%` `slow_svreg`; `p_welch = 0.00015 / 0.0013`), **`44.1% ± 6.4%` GD** (`2.3×`, `p_welch = 6.1e-5`), `stGD = 8.4%` (`4.2×` cut), **`block_resting_r2 = 0.969 ± 0.007`** (vs `-0.146`, `p < 1e-6`), `dDyn = -0.020`, `dSt = -0.069`, `nullD = 0.062`.
-  - `PushT-OOD-Distractor`: Highest 6-seed CEM **`20.8% ± 8.1%`** (`~3×` `sigreg/polarreg/slow_svreg`, `p < 0.015`), **`agent_r2 = 0.968`** (`p = 0.0018`), ONLY positive zero-shot `block_resting_r2` (`+0.121 / +0.153`, `p = 0.031`), `dSt = -0.055` (`p_welch = 7.0e-6`), `nullD = 0.095` (`93×` lower than `ac_mtm 8.831`).
-  - `MultiObject-Contact`: **`heavy_resting_r2 = 0.870 ± 0.037` (`0.913 ± 0.017 noaug`)** (vs `-0.041`, `p_welch < 1e-6`), **`light_puck_r2 = 0.944 ± 0.009`** (vs `0.459`, `p < 1e-6`), `dDyn = -0.009`, `dSt = -0.149` (`p = 0.00097`), `nullD = 0.081` (`10×` lower than `ac_mtm`), `32.1%` CEM (`9×–53×` `sigreg/polarreg/slow_svreg`, `p < 0.002`; statistical tie `p = 0.368` with `ac_mtm` `38.1%` which exploits agent-proximity shortcut while remaining `R² = -0.041` blind to the heavy block).
-- **7-Row Component Ablation Verified (`results_cycle4_ablations.json`, `seeds 0..2`):** Removing nonlinear `MLP_topo` (`abl_linear_pin`) crashes `PointMaze-U` CEM `71.4% -> 38.1%` and stalls `0% -> 36.5%`; removing `DualBranch+Stasis` explodes stalls `0% -> 44.8%` and drops `PushT-Distractor` GD `42.9% -> 28.6%`; removing Factorization (`c3_tg_wcs`) collapses to `1.2%`; removing Stage-1 Wiener (`c1_cap_reg`) collapses to `3.6%–8.3%`; removing photometric gamma/ramp leaks OOD static clutter `-0.099 -> +0.365`.
+  - `PointMaze-U`: **`77.4% ± 11.0%` CEM** (`8.7×` best baseline `8.9%`, `p_pair = 0.0010, p_welch = 0.00017`), **`75.0% ± 8.3%` GD** (`8.4×` `8.9%`, `p_pair = 2.0e-6`), **`0.0%` stalls (`0/168`)**, `geoS = 0.937` (`0.942 noaug`), `dDyn = 0.030`, `dSt = 0.103`, `nullD = 0.078`.
+  - `PointMaze-Clean`: **`91.1% ± 8.7%` noaug / `88.1% ± 12.5%` full CEM** (vs `37.5%`, `p_welch = 2.0e-6`), **`70.2% / 65.5%` GD**, **`0.0%` stalls (`0/168`)**, `geoS = 0.953 > eucS = 0.902` (`+0.051` noaug / `+0.058` full unfolded vs `-0.096` wall trap).
+  - `PushT-Clean`: **`85.7% ± 3.6%` noaug / `81.0% ± 4.9%` full CEM** (vs `46.4%`, `p_welch <= 1e-6`), **`68.5% ± 4.8%` GD** (`2.5×` `27.4%`, `p_welch = 1e-6`), `stGD = 9.7%`, `block_resting_r2 = 0.962–0.964` (`p_welch = 4e-6`), `nullD = 0.047–0.050`.
+  - `PushT-Distractor`: **`56.6% ± 8.4%` noaug / `49.4% ± 8.6%` full CEM** (vs `26.2%` `ac_mtm`, `6.0%` `sigreg`, `3.0%` `slow_svreg`; `p_welch = 0.00015 / 0.0013`), **`44.1% ± 6.4%` GD** (`2.3×`, `p_welch = 6.1e-5`), `stGD = 8.4%` (`4.2×` cut), **`block_resting_r2 = 0.969 ± 0.007`** (vs `-0.146`, `p_welch < 1e-6`), `dDyn = -0.020`, `dSt = -0.069`, `nullD = 0.063`.
+  - `PushT-OOD-Distractor`: Highest 6-seed CEM **`20.8% ± 8.1%`** (`~3×` `sigreg/polarreg/slow_svreg`, `p < 0.015`), **`agent_r2 = 0.968`** (`p_welch = 0.0023`), ONLY positive zero-shot `block_resting_r2` (`+0.121 / +0.153`, `p_welch = 0.044`), `dSt = -0.055` (`p_welch = 7.0e-6`), `nullD = 0.095` (`93×` lower than `ac_mtm 8.831`).
+  - `MultiObject-Contact`: **`heavy_resting_r2 = 0.870 ± 0.038` (`0.913 ± 0.017 noaug`)** (vs `-0.041`, `p_welch < 1e-6`), **`light_puck_r2 = 0.944 ± 0.009`** (vs `0.459`, `p_welch = 2e-6`), `dDyn = -0.009`, `dSt = -0.149` (`p_welch = 0.0013`), `nullD = 0.081` (`10×` lower than `ac_mtm`), `32.1%` CEM (`9×–53×` `sigreg/polarreg/slow_svreg`, `p < 0.002`; statistical tie `p_pair = 0.368, p_welch = 0.434` with `ac_mtm` `38.1%` which exploits agent-proximity shortcut while remaining `R² = -0.041` blind to the heavy block).
+- **7-Row Component Ablation Verified (`results/results_cycle4_ablations.json`, `seeds 0..2`):** Removing nonlinear `MLP_topo` (`abl_linear_pin`) crashes `PointMaze-U` CEM `71.4% -> 38.1%` and stalls `0% -> 36.5%`; removing `DualBranch+Stasis` explodes stalls `0% -> 44.8%` and drops `PushT-Distractor` GD `42.9% -> 28.6%`; removing Factorization (`c3_tg_wcs`) collapses to `1.2%`; removing Stage-1 Wiener (`c1_cap_reg`) collapses to `3.6%–8.3%`; removing photometric gamma/ramp leaks OOD static clutter `-0.099 -> +0.365`.
 - **Two Crucial Pre-Flight Lessons:** (1) Capping `r_geo <= 20` truncated rare resting-object modes `21..28` (`PushT-Clean` `blk_rest` `0.964 -> 0.669`), fixed by retaining all Wiener-verified modes (`wiener_gate > 0.05`, `max_modes = 44`); (2) aggressive `scale_low = 0.60` boosted OOD `blk_rest` to `+0.434` (`seed=0 +0.673`) but dimmed dark-amber `MultiObject` heavy blocks (`CEM -> 20.2%`), fixed by symmetric monotonic gamma `[0.78, 1.28]` + `±0.095` spatial ramp.
 
 ---
 
-## Phase 2 — Paper Drafting, Reviewer #2 Audit & Twin Video Production (In Progress)
-- **Hydrogen 6 (`gemini-4-hydrogen-high`):** Drafting publication-ready NeurIPS/ICLR technical report `PAPER.md` directly from verified Cycle 0–4 JSON results and Hydrogen 1–5 research audits.
-- **Video 1 (`video1_explainer/`):** Main breakthrough explainer video (`fcg_jepa_breakthrough_explainer_1080p.mp4`) explaining the 4-way 2026 JEPA paradox, the Whitened Empirical-Wiener Causal Subspace Theorem, Factorized Causal-Geometric JEPA (`FCG-JEPA`), and live RTX 5090 visual & 6-seed statistical proofs.
-- **Video 2 (`video2_lab_log/`):** Separate overnight lab-chronicle video (`jepa_overnight_lab_chronicle_1080p.mp4`) documenting every hypothesis, failed prototype, 3 AM bug, agent handoff (`Neon <-> Carbon <-> Hydrogen`), and pivot across Cycles 0–4.
+## Phase 2 — LaTeX Paper, Figures & Public Release Package (Completed)
+- **Camera-Ready Preprint (`paper/main.tex`, `paper/fcg_jepa_paper.pdf`, `paper/arxiv_source.tar.gz`):** Compiled with 100% arXiv-API verified bibliography (`paper/references.bib`), 5 publication-grade vector figures (`paper/figures/fig1..fig5.pdf`), and exact numerical agreement with raw JSON logs.
+- **One-Command Reproduction (`reproduce.py`):** Instant CPU table/figure verification (`--print-tables`, `--figures`), live ~60s single-GPU smoke test (`--quick`), and full 6-seed / ablation runners (`--verify6`, `--ablations`, `--baselines`).
